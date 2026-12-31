@@ -1,0 +1,119 @@
+Second supplement to v3 - does the A2 file cause the long-reply speech garbling?
+================================================================================
+
+Same commit as v3 and the first supplement: 9b75bfb1f8cc0633dd5c724d58427f615f7e6ff2,
+tree c7cdd449d6098ce13e6c460b9b759011527bf140. Same image and weights.
+
+
+Answer: no
+----------
+The garbling reproduces on the upstream deployment file with everything eager. It
+also reproduces with plain prose that contains no markdown, and in the benchmark
+read path, which is not a reply at all. The A2 file's graph settings change how
+much speech is produced before a hard ceiling is reached, but they are not what
+breaks the speech.
+
+Three factors were separated:
+
+- Graph settings. A "default" is the upstream file unchanged, eager everywhere.
+  G "graphs" is the same placement with the A2 file's graph settings. Both garble.
+- Markdown. R1 is a reply with a markdown bullet list, R4 is a reply the prompt
+  asks for in plain sentences with no lists or headings. Both garble.
+- Reply length. R2 is a 245-word read through the benchmark, so the model is not
+  replying at all, only speaking a given text. It garbles too.
+
+The one thing all the damaged items share is length.
+
+
+A hard ceiling at 70.16 s
+-------------------------
+Five different outputs in this run stop at exactly 70.16 s of audio
+(1683840 samples at 24 kHz):
+
+  R1 on G, both sends        70.16 s   (1191 characters of reply text)
+  R4 on A and on G           70.16 s   (1039 characters)
+  R2 on A and on G, 3 items  70.16 s   (a 245-word passage, every item)
+
+R1 on A is the only long item that comes in under it, at 47.52 s. A 245-word
+passage read at a natural pace is about 90-100 s, so R2 is certainly cut off:
+its transcripts stop around the words "nothing important", which is roughly four
+fifths of the way through the passage.
+
+This supplement does not identify where the ceiling is enforced. It is not an
+underrun - the benchmark reports P99 audio underrun 0.0000 s and streaming
+continuity 100.00% for every run - and no request failed.
+
+
+What the speech actually sounds like
+------------------------------------
+asr_long_items.json holds whisper-large-v3 transcripts of four items, decoded
+long-form with timestamps (truncation=False, padding="longest",
+return_attention_mask=True, then generate(..., return_timestamps=True)), not hard
+30 s windows.
+
+All four start by skipping words. The reply text begins "This is a beautifully
+observed passage. It captures the quiet, cyclical nature of life in a harbour
+town" and every R1 transcript begins "This pucifully quiet cyclical nature of life
+in a harbour town" - the same elision the first supplement saw on the A2 file,
+now also on the eager upstream file.
+
+All four degrade in their second half:
+
+  r1_default_1  47.52 s, 130 words  ...this keeps the setting a life of its own
+                                       this gives this rhythm's suspending
+                                       narrative arc of rhythms of work community
+                                       and hope
+  r1_graphs_1   70.16 s, 167 words  ...This case the setting the life of its own.
+                                       This creates a setting a life of its own.
+                                       This gives a setting narrow folds and sips
+                                       in the Hashemakers.
+  r4_default_1  70.16 s, 152 words  ...the larcharys the ultra optet the stands
+                                       per same become a centre for learning a
+                                       laughly gaps for hefstry mistranspermaned
+  r4_graphs_1   70.16 s, 154 words  ...become a Catholic alpha spilf the ove trims
+                                       the spotty ham damn pink German
+
+r4 is the plain-prose case. It degrades on both configurations, so markdown in the
+reply is not the trigger either.
+
+R2 reaches WER 0.2857 on A and 0.2735 on G over three identical items - the two
+configurations are within noise of each other, and both are an order of magnitude
+worse than the 0.0074 that the same model scores on the short 160-prompt set.
+
+
+What the graph settings do change
+---------------------------------
+For the identical 1191-character reply, A renders 47.52 s and G renders 70.16 s.
+The returned text is byte-identical in all four R1 sends (sha256 prefix
+81aaa30db43b in every case), so the Thinker and Talker produced the same words and
+only the speech differs in length. With graphs on, the speech runs long enough to
+hit the ceiling; eager, it does not. That is a real difference and it is worth a
+line in any bug report, but it is a difference in how far the degradation runs,
+not in whether it happens.
+
+
+Timing numbers here are not comparable with v3
+----------------------------------------------
+Another user's training job occupied physical cards 1 and 2 for the whole of this
+run, at 90-98% AICore and 16963 MiB each. This run therefore used only physical
+cards 0 and 3, two cards instead of four, and shared the host's CPU and memory
+bandwidth with that job. Treat every latency and throughput number in this
+directory as indicative only. Speech content is what this run is about.
+
+For the record, within this run and under the same conditions, G is far faster
+than A on R2: TTFP mean 5686 ms against 51527 ms, RTF 0.283 against 1.873.
+
+Cards 1 and 2 were never mounted into the container and their HBM is unchanged in
+hbm/serve_default.txt and hbm/serve_graphs.txt, at 16963-16965 MiB from the first
+sample to the last. Only physical 0 and 3 ever gained memory.
+
+
+Deviations
+----------
+- Configuration E "a2_eager" from the original four-card plan was not run; the
+  re-scoped plan replaced it with the two-card A versus G comparison. The
+  a2_eager.yaml file was prepared but is not published here because nothing used
+  it. config/ holds only p2_default_graphs.yaml, which configuration G used.
+- Transcribing R1 and R4 on the host was optional. It was done anyway, with the
+  long-form settings the brief specified, because the whole question is about what
+  the speech sounds like.

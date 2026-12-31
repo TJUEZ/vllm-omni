@@ -1,0 +1,19 @@
+{
+  "model": "/work/weights/MiniCPM-o-5_5",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Tell me a short story about an old railway station that becomes a library. Use about two hundred words of plain sentences, with no lists, headings or other formatting."
+    }
+  ],
+  "modalities": [
+    "text",
+    "audio"
+  ],
+  "stream": false,
+  "max_tokens": 2048,
+  "chat_template_kwargs": {
+    "enable_thinking": false,
+    "use_tts_template": true
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "model": "/work/weights/MiniCPM-o-5_5",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Every winter the harbour town changes its rhythm in a way that visitors rarely notice at first. The fishing boats leave an hour later, the bakery opens an hour earlier, and the long pier that carries tourists in July stands almost empty under a grey and patient sky. People who have lived here for decades say the cold is not the hardest part; the hardest part is the waiting, the weeks when the sea is too rough to work and the ice on the road keeps the market trucks away. And yet every February, when the first clear morning finally arrives, the whole harbour seems to wake at once, and the noise of engines and gulls and shouted greetings fills the water again."
+    }
+  ],
+  "modalities": [
+    "text",
+    "audio"
+  ],
+  "stream": false,
+  "max_tokens": 2048,
+  "chat_template_kwargs": {
+    "enable_thinking": false,
+    "use_tts_template": true
+  }
+}

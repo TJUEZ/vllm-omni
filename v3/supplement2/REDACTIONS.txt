@@ -1,0 +1,2 @@
+logs\serve_default.log: ipv4 x1
+logs\serve_graphs.log: ipv4 x1

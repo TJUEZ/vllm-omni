@@ -1,0 +1,50 @@
+{
+  "id": "chatcmpl-a1e9c5dd76ed836f",
+  "object": "chat.completion",
+  "created": 1798754430,
+  "model": "/work/weights/MiniCPM-o-5_5",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "The old railway station had stood empty for many years. Its large windows were covered in dust and its wooden benches were broken. People walked past it every day but no one ever went inside. One winter a local teacher decided to change the building into a library. She cleaned the floors and painted the walls a warm yellow color. New bookshelves were installed along the long platform where trains once stopped. Children began to visit after school to read stories about far away places. The high ceiling still held the memory of whistling trains but now it echoed with quiet reading. A small café opened in the former ticket office where people could buy coffee and cookies. The station became a happy place for the whole town. Families gathered on weekends to share books and talk about their favorite authors. The old tracks were removed and replaced with soft carpet. This transformation showed how an abandoned space can become a center for learning and community. The library remains a beloved spot where history meets new stories.",
+        "refusal": null,
+        "audio": {
+          "id": "audio-33fcf740b1784409",
+          "data": "<base64 in r4_default_1.opus>",
+          "expires_at": 1798840948,
+          "transcript": ""
+        },
+        "function_call": null,
+        "reasoning": null
+      },
+      "logprobs": null,
+      "finish_reason": "stop",
+      "stop_reason": null,
+      "token_ids": null,
+      "routed_experts": null,
+      "weight_versions": null,
+      "audio_metadata": {
+        "format": "wav",
+        "sample_rate_hz": 24000,
+        "frame_count": 1683840,
+        "channels": 1
+      }
+    }
+  ],
+  "service_tier": null,
+  "system_fingerprint": null,
+  "usage": {
+    "prompt_tokens": 46,
+    "total_tokens": 242,
+    "completion_tokens": 196,
+    "completion_tokens_details": null
+  },
+  "prompt_logprobs": null,
+  "prompt_token_ids": null,
+  "prompt_text": null,
+  "kv_transfer_params": null,
+  "ec_transfer_params": null,
+  "metrics": null
+}
