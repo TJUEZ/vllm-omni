@@ -1,0 +1,168 @@
+Supplement to v3 - notes
+========================
+
+Same commit as v3: 9b75bfb1f8cc0633dd5c724d58427f615f7e6ff2, tree
+c7cdd449d6098ce13e6c460b9b759011527bf140. Same image, weights, reference voice,
+prompts and benchmark flags unless a note below says otherwise.
+
+
+1. Container identity
+---------------------
+Image digest actually running, from `docker inspect`:
+  quay.io/atlas-ci/vllm-ascend@sha256:ab22c5a666d8da273192fe68be5ab7814e21f5492abc9c5dd7fd8da315d36020
+This MATCHES the digest recorded in ../env.txt.
+Python inside the container: Python 3.12.13 (both `python` and `python3`).
+Installed package after `pip install -e .`: vllm-omni 0.36.0rc2.dev152+g9b75bfb1f.npu,
+the same string as in v3.
+
+collect_env.txt is the output of the tested checkout's own collect_env.py, run
+inside this container with cards 0-3 visible. It was skimmed before publishing:
+it contains no host name, user name, IP address or secret - only container paths
+under /usr/local and /tmp, library versions, and five environment variables
+(LD_LIBRARY_PATH, OMP_NUM_THREADS, PYTORCH_NVML_BASED_CUDA_CHECK,
+TORCHINDUCTOR_*, TORCH_DEVICE_BACKEND_AUTOLOAD, VLLM_DISABLE_SHARED_EXPERTS_STREAM).
+Nothing in it had to be replaced by hand. The single grep hit for the word "user"
+is the CPU mitigation string "__user pointer sanitization".
+
+
+2. Does the WER evaluation distort the timing metrics? No.
+----------------------------------------------------------
+The long-utterance runs were done twice on the same server, once with the plain
+v3 step 5d flags and once adding --seed-tts-wer-eval --seed-tts-wer-save-items.
+The serving metrics are printed before the Whisper model is even loaded, and the
+two sets agree within normal run-to-run spread:
+
+  C1, 3 prompts   perf  TTFP mean 3255.90 ms   WER run  3208.65 ms   (-1.5%)
+  C8, 8 prompts   perf  TTFP mean 5483.97 ms   WER run  4932.26 ms   (-10.1%)
+
+The C8 difference is in the direction of the WER run being *faster*, so it is not
+evaluation overhead. Both are reported; bench/ holds the performance-only runs and
+quality/long_* holds the WER runs.
+
+
+3. The long-utterance audio is not a reading of the text
+--------------------------------------------------------
+This is the main finding of the supplement and it explains the 70.16 s versus
+about 37 s gap raised in the brief.
+
+v3's functional/d_long_utterance.wav was produced by a plain chat turn that put
+the 123-word text in the user message with no instruction to read it. The model
+therefore *replied about* the text instead of speaking it: the returned text is a
+literary critique ("This is a beautifully observed passage. It captures the quiet,
+cyclical nature of life in a harbour town...") with a markdown bullet list, and
+the audio is that critique spoken aloud. 70.16 s is the length of the commentary,
+not of the passage.
+
+v3 never saved that returned text - the helper wrote only the input text and the
+audio - so step 4 could not place a transcript next to it. The request was
+therefore reproduced here on the same configuration C
+(functional/d_long_repro_request.json, _response.json, _returned_text.txt,
+d_long_repro.opus). The reproduction is also 70.16 s. The two WAVs are not
+byte-identical, but their Whisper transcripts are identical word for word, so the
+spoken content is the same.
+
+The benchmark path (prompts/meta_long_utterance.lst through --dataset-name
+seed-tts) is unaffected: there the dataset builds a real TTS prompt from the
+meta.lst row, the model reads the target text, and the audio is about 37 s. Those
+runs cover the whole text - see the per-item transcripts in
+quality/long_a2_c*_wer/*.json, which end with "...fills the water again."
+
+Reviewers should treat v3's functional item (d) as "long reply with long speech
+output", not as "long-utterance TTS". The benchmark rows are the TTS evidence.
+
+
+4. Limits of the step 4 transcription
+-------------------------------------
+Whisper handles 30 s at a time. For the 70 s item the audio is cut into hard 30 s
+windows with no overlap and the window transcripts are joined, so words that
+straddle a boundary can be mangled. Independently of that, both 70 s transcripts
+degrade in their second half into repetition ("This capes the setting and life of
+its own. This case the setting the life of its own...") and then into nonsense.
+Since the two runs degrade identically, this is reproducible, but this supplement
+does not establish whether the cause is the synthesised speech of a markdown
+bullet list or Whisper looping on it. It is not a benchmark path, so it does not
+affect any number in v3.
+
+Item (b) is Chinese; it was transcribed with language=zh. Transcribing it with
+language=en makes Whisper translate rather than transcribe, which is why an
+earlier pass produced an English sentence.
+
+
+5. Word errors are dominated by ASR text normalisation
+------------------------------------------------------
+Of the 13 prompts with a nonzero WER across the two 160-prompt runs, 6 are the
+same artifact: the reference says "seven o'clock" and Whisper writes "7 o'clock",
+which the protocol counts as two substitutions. The audio is correct. This inflates
+every absolute WER here by roughly the same amount in every configuration, so the
+comparison between configurations is still fair, but the absolute values are not a
+clean measure of synthesis quality on this prompt set.
+
+
+6. The v3 40-prompt WER gap did not reproduce
+---------------------------------------------
+utt0014 ("promised to call back"): in v3 both A2 layouts were transcribed as
+"promised a callback" (WER 0.2727). In this supplement a2 is correct in both the
+40-prompt repeat and the 160-prompt run. The error did not reproduce.
+
+utt0023 ("approved a plan"): in v3 only a2 gave "the plan". Here a2's 40-prompt
+repeat is correct and default's 40-prompt repeat is the one that gives "the plan".
+The error moved between configurations.
+
+utt0019 moved the other way: correct in all three v3 runs, "7 o'clock" in both
+v3s 40-prompt repeats.
+
+Three items (utt0003, utt0024, utt0035) are identical in all seven runs.
+
+
+7. Cleanup that was NOT done
+----------------------------
+The v2 leftover directory `basemain` on the test host was left in place. The brief
+said to first confirm with `git worktree list` that it is the v2 base worktree and
+that nothing else uses it, and to leave it alone and report if anything did not
+match. It does not match: `git worktree list` does not list it at all, because
+`git worktree prune` was already run at the end of v2 and the registration is
+gone. What is there now is an unregistered 172 MB directory whose `.git` file
+points at `<repo>/.git/worktrees/basemain`, a path that no longer exists; the only
+registered worktrees are the main checkout, wt-fix and wt-main. 535 files inside
+are owned by root (pytest caches written by a container). Nothing was deleted.
+
+
+8. sanitize.py exits 1 on this directory, and the four hits are false positives
+-------------------------------------------------------------------------------
+tools/sanitize.py redacted what it should (the host's LAN IPv4 in the three
+server logs - see REDACTIONS.txt) and found nothing else in any text file. It
+then exits 1 with:
+
+  STILL PRESENT:
+  functional/d_long_repro.opus: literal 2
+  quality/a2_n160/audio/00149_utt0149_en.opus: literal 2
+  quality/default_n160/audio/00009_utt0009_en.opus: literal 2
+  quality/default_n40_retest/audio/00033_utt0033_en.opus: literal 2
+
+"literal 2" is the three-character Linux user name. The script cannot rewrite
+media, so for media it only searches the raw bytes, lowercased. Those four hits
+are random bytes inside compressed Opus, not leaked text:
+
+- The supplement plus v3 hold 7513472 bytes of .opus. A fixed 3-byte sequence is
+  expected about 7513472 / 2^24 = 0.45 times by chance; the search is
+  case-insensitive, so any of the 8 case variants matches and the expectation is
+  about 3.6. Four were observed.
+- Every hit sits inside a high-entropy audio page, e.g. the bytes around the
+  first one are ...80 b7 2c bb f5 0d 15 b1 [57 7a 78] 9b 7a 14 3f 0a 97 c0 6f...
+- Re-encoding the four files with a different Opus frame duration cleared all
+  four and produced three new hits in other files. Re-rolling the bitstream
+  changes which files match but not how many, which is what a random process
+  does and what a real leak would not do. The files published here are the
+  original single-pass encodes, with the same settings as every other .opus in
+  v3 (libopus, 24 kbps, mono); the re-encoded versions were discarded.
+- The Ogg comment header of these files carries only
+  "encoder=Lavc58.134.100 libopus"; no path, user or host is written into them.
+
+Every text file in the supplement was also reviewed by hand: logs, benchmark and
+quality JSON/TXT, collect_env.txt, asr.txt. They contain only container paths
+under /work, /usr/local and /tmp.
+
+This was published with that exit status. The gate as written cannot reach a
+clean exit on a multi-megabyte audio corpus with a three-character literal, so it
+needs a decision: either pass a longer literal for the user name, or skip the
+literal search for media files.

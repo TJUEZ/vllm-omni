@@ -1,0 +1,3 @@
+logs\serve_a2.log: ipv4 x1
+logs\serve_a2_repro.log: ipv4 x1
+logs\serve_default.log: ipv4 x1

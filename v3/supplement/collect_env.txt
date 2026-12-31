@@ -1,0 +1,133 @@
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+Collecting environment information...
+==============================
+        System Info
+==============================
+OS                           : Ubuntu 22.04.5 LTS (aarch64)
+GCC version                  : (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0
+Clang version                : 15.0.7
+CMake version                : version 4.5.1
+Libc version                 : glibc-2.35
+
+==============================
+       PyTorch Info
+==============================
+PyTorch version              : 2.13.0+cpu
+Is debug build               : False
+CUDA used to build PyTorch   : None
+ROCM used to build PyTorch   : N/A
+
+==============================
+      Python Environment
+==============================
+Python version               : 3.12.13 (main, Dec 22 2026, 12:26:46) [GCC 11.4.0] (64-bit runtime)
+Python platform              : Linux-6.8.0-147-generic-aarch64-with-glibc2.35
+
+==============================
+       CUDA / GPU Info
+==============================
+Is CUDA available            : False
+CUDA runtime version         : No CUDA
+CUDA_MODULE_LOADING set to   : N/A
+GPU models and configuration : No CUDA
+Nvidia driver version        : No CUDA
+cuDNN version                : No CUDA
+HIP runtime version          : N/A
+MIOpen runtime version       : N/A
+Is XNNPACK available         : False
+
+==============================
+          CPU Info
+==============================
+Architecture:                            aarch64
+CPU op-mode(s):                          64-bit
+Byte Order:                              Little Endian
+CPU(s):                                  192
+On-line CPU(s) list:                     0-191
+Vendor ID:                               HiSilicon
+Model name:                              Kunpeng-920
+Model:                                   0
+Thread(s) per core:                      1
+Core(s) per cluster:                     48
+Socket(s):                               -
+Cluster(s):                              4
+Stepping:                                0x1
+BogoMIPS:                                200.00
+Flags:                                   fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma dcpop asimddp asimdfhm ssbs
+L1d cache:                               12 MiB (192 instances)
+L1i cache:                               12 MiB (192 instances)
+L2 cache:                                96 MiB (192 instances)
+L3 cache:                                192 MiB (8 instances)
+NUMA node(s):                            8
+NUMA node0 CPU(s):                       0-23
+NUMA node1 CPU(s):                       24-47
+NUMA node2 CPU(s):                       48-71
+NUMA node3 CPU(s):                       72-95
+NUMA node4 CPU(s):                       96-119
+NUMA node5 CPU(s):                       120-143
+NUMA node6 CPU(s):                       144-167
+NUMA node7 CPU(s):                       168-191
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; CSV2, BHB
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Not affected
+
+==============================
+Versions of relevant libraries
+==============================
+[pip3] flash_attn_npu==0.6.0.post2+npuallcann93torch213torchnpu2130post1apiallabitrue
+[pip3] ge-py-onnx-plugin-bridge==0.0.1
+[pip3] numpy==2.3.5
+[pip3] onnx==1.24.0
+[pip3] onnxruntime==1.32.0
+[pip3] pyzmq==27.3.0
+[pip3] torch==2.13.0+cpu
+[pip3] torch-complex==0.4.4
+[pip3] torch-einops-utils==0.2.11
+[pip3] torch_npu==2.13.0.post1+dev20261216
+[pip3] torchaudio==2.11.0+cpu
+[pip3] torchcodec==1.0.0+cpu
+[pip3] torchmetrics==1.9.0
+[pip3] torchsde==0.2.6
+[pip3] torchvision==0.28.0+cpu
+[pip3] transformers==5.19.0
+[pip3] triton==3.6.0
+[pip3] triton-ascend==3.6.0+dev20261215
+[pip3] x-transformers==2.35.31
+[conda] Could not collect
+
+==============================
+         vLLM Info
+==============================
+ROCM Version                 : Could not collect
+vLLM Version                 : 0.36.0
+vLLM-Omni Version            : 0.36.0rc2.dev152+g9b75bfb1f.npu (git sha: 9b75bfb1f, date: pu)
+vLLM Build Flags:
+  CUDA Archs: Not Set; ROCm: Disabled
+GPU Topology:
+  Could not collect
+
+==============================
+     Environment Variables
+==============================
+LD_LIBRARY_PATH=/usr/local/python3.12.13/lib/python3.12/site-packages/cv2/../../lib64:/usr/local/Ascend/nnal/atb/latest/atb/cxx_abi_1/lib:/usr/local/Ascend/nnal/atb/latest/atb/cxx_abi_1/examples:/usr/local/Ascend/nnal/atb/latest/atb/cxx_abi_1/tests/atbopstest:/usr/local/Ascend/cann-9.3.0.P036/lib64:/usr/local/Ascend/cann-9.3.0.P036/lib64/plugin/opskernel:/usr/local/Ascend/cann-9.3.0.P036/lib64/plugin/nnengine:/usr/local/Ascend/cann-9.3.0.P036/opp/built-in/op_impl/ai_core/tbe/op_tiling/lib/linux/aarch64:/usr/local/Ascend/driver/lib64:/usr/local/Ascend/driver/lib64/common:/usr/local/Ascend/driver/lib64/driver:/usr/local/Ascend/driver/lib64:/usr/local/Ascend/driver/lib64/common:/usr/local/Ascend/driver/lib64/driver:/usr/local/Ascend/nnal/atb/latest/atb/cxx_abi_1/lib:/usr/local/Ascend/nnal/atb/latest/atb/cxx_abi_1/examples:/usr/local/Ascend/nnal/atb/latest/atb/cxx_abi_1/tests/atbopstest:/usr/local/Ascend/ascend-toolkit/latest/tools/aml/lib64:/usr/local/Ascend/ascend-toolkit/latest/tools/aml/lib64/plugin:/usr/local/Ascend/ascend-toolkit/latest/lib64:/usr/local/Ascend/ascend-toolkit/latest/lib64/plugin/opskernel:/usr/local/Ascend/ascend-toolkit/latest/lib64/plugin/nnengine:/usr/local/Ascend/ascend-toolkit/latest/opp/built-in/op_impl/ai_core/tbe/op_tiling:/usr/local/python3.12.13/lib:
+OMP_NUM_THREADS=1
+PYTORCH_NVML_BASED_CUDA_CHECK=1
+TORCHINDUCTOR_CACHE_DIR=/tmp/torchinductor_root
+TORCHINDUCTOR_COMPILE_THREADS=1
+TORCH_DEVICE_BACKEND_AUTOLOAD=1
+VLLM_DISABLE_SHARED_EXPERTS_STREAM=1
+

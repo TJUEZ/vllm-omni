@@ -1,0 +1,34 @@
+[
+  {
+    "file": "a_t2a_stream_audio.wav",
+    "duration_s": 2.12,
+    "sample_rate": 24000,
+    "whisper_language": "en",
+    "whisper_30s_segments": 1,
+    "whisper_large_v3": "The sun is shining brightly today."
+  },
+  {
+    "file": "b_a2a_audio.wav",
+    "duration_s": 6.36,
+    "sample_rate": 24000,
+    "whisper_language": "zh",
+    "whisper_30s_segments": 1,
+    "whisper_large_v3": "如果说想去看美丽的风景当然有了像之前电影当中的"
+  },
+  {
+    "file": "c_i2at_audio.wav",
+    "duration_s": 4.04,
+    "sample_rate": 24000,
+    "whisper_language": "en",
+    "whisper_30s_segments": 1,
+    "whisper_large_v3": "The image contains a red circle on the left and a blue square on the right."
+  },
+  {
+    "file": "d_long_utterance.wav",
+    "duration_s": 70.16,
+    "sample_rate": 24000,
+    "whisper_language": "en",
+    "whisper_30s_segments": 3,
+    "whisper_large_v3": "This pucifully quiet cyclical nature of life in a harbour town, focusing not just on the physical changes but on the emotional weight of the season, the key elements that make it effective are how it says, the person in a front, the subtle shifts, the changes in routine, boats, leaving later, bakery opening earlier, are small, almost invisible details that signal a larger transformation. Is it trusted, the emotional core, the insight that the cold is not the hardest part, is the heart of the piece. It moves the description from mere weather to a shared issue-human experience of Thastrix the Contrasting and Ubrting. Parsed sharply with the moins of the work, community, and hope, this seizes a setting a life of its own. This capes the setting and life of its own. This case the setting the life of its own. This creates a setting a life of its own. This sieves a setting native apex entrepore, but tonnerly isn't into life. \"'Sishum. \"'Umpichun. \"'The seven says the setting after to 17. \"'Sconed. \"'The skiff's the setting now falls \"'and sips in the hush-makeshers."
+  }
+]

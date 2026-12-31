@@ -1,0 +1,57 @@
+Transcription of the v3 functional outputs
+==========================================
+
+ASR model : whisper-large-v3 (ModelScope AI-ModelScope/whisper-large-v3),
+            float32 on CPU, the same local copy the Seed-TTS WER protocol uses.
+Source    : the original WAVs still on the test host under v3 results, not the
+            published .opus files.
+Chunking  : audio longer than 30 s is cut into hard 30 s windows and the window
+            transcripts are joined with a space. Only d is long enough for this.
+
+----------------------------------------------------------------------
+file            : a_t2a_stream_audio.wav
+duration        : 2.12 s at 24000 Hz
+whisper language: en   (30 s windows: 1)
+returned text   : The sun is shining brightly today.
+transcript      : The sun is shining brightly today.
+match           : exact
+----------------------------------------------------------------------
+file            : b_a2a_audio.wav
+duration        : 6.36 s at 24000 Hz
+whisper language: zh   (30 s windows: 1)
+returned text   : 嗯，如果说想去看美丽的风景啊，当然有啦，嗯，像之前电影当中的。
+transcript      : 如果说想去看美丽的风景当然有了像之前电影当中的
+match           : see NOTES.txt
+----------------------------------------------------------------------
+file            : c_i2at_audio.wav
+duration        : 4.04 s at 24000 Hz
+whisper language: en   (30 s windows: 1)
+returned text   : The image contains a red circle on the left and a blue square on the right.
+transcript      : The image contains a red circle on the left and a blue square on the right.
+match           : exact
+----------------------------------------------------------------------
+file            : d_long_utterance.wav
+duration        : 70.16 s at 24000 Hz
+whisper language: en   (30 s windows: 3)
+returned text   : not captured in v3 - the v3 helper saved only the input
+                  text and the audio. Reproduced in v3s as
+                  functional/d_long_repro_* (same request, same server
+                  configuration); that returned text is below.
+transcript      : This pucifully quiet cyclical nature of life in a harbour town, focusing not just on the physical changes but on the emotional weight of the season, the key elements that make it effective are how it says, the person in a front, the subtle shifts, the changes in routine, boats, leaving later, bakery opening earlier, are small, almost invisible details that signal a larger transformation. Is it trusted, the emotional core, the insight that the cold is not the hardest part, is the heart of the piece. It moves the description from mere weather to a shared issue-human experience of Thastrix the Contrasting and Ubrting. Parsed sharply with the moins of the work, community, and hope, this seizes a setting a life of its own. This capes the setting and life of its own. This case the setting the life of its own. This creates a setting a life of its own. This sieves a setting native apex entrepore, but tonnerly isn't into life. "'Sishum. "'Umpichun. "'The seven says the setting after to 17. "'Sconed. "'The skiff's the setting now falls "'and sips in the hush-makeshers.
+----------------------------------------------------------------------
+
+d, reproduction run (functional/d_long_repro.*)
+  duration   : 70.16 s, 3 windows
+  transcript : This pucifully quiet cyclical nature of life in a harbour town, focusing not just on the physical changes but on the emotional weight of the season, the key elements that make it effective are how it says, the person in a front, the subtle shifts, the changes in routine, boats, leaving later, bakery opening earlier, are small, almost invisible details that signal a larger transformation. Is it trusted, the emotional core, the insight that the cold is not the hardest part, is the heart of the piece. It moves the description from mere weather to a shared issue-human experience of Thastrix the Contrasting and Ubrting. Parsed sharply with the moins of the work, community, and hope, this seizes a setting a life of its own. This capes the setting and life of its own. This case the setting the life of its own. This creates a setting a life of its own. This sieves a setting native apex entrepore, but tonnerly isn't into life. "'Sishum. "'Umpichun. "'The seven says the setting after to 17. "'Sconed. "'The skiff's the setting now falls "'and sips in the hush-makeshers.
+
+  returned text (verbatim):
+    This is a beautifully observed passage. It captures the quiet, cyclical nature of life in a harbour town, focusing not just on the physical changes but on the emotional weight of the season.
+    
+    The key elements that make it effective are:
+    
+    *   **The Subtle Shifts:** The changes in routine (boats leaving later, bakery opening earlier) are small, almost invisible details that signal a larger transformation.
+    *   **The Emotional Core:** The insight that "the cold is not the hardest part; the hardest part is the waiting" is the heart of the piece. It moves the description from mere weather to a shared human experience of patience and uncertainty.
+    *   **The Contrast:** The "grey and patient sky" of winter contrasts sharply with the "noise of engines and gulls and shouted greetings" of February's return. This creates a satisfying narrative arc of dormancy and rebirth.
+    *   **The Personification:** The harbour itself seems to have a consciousness—it "changes its rhythm," "stands almost empty," and finally "wakes at once." This gives the setting a life of its own.
+    
+    It’s a poignant reminder that seasons are not just about temperature, but about the rhythms of work, community, and hope.
