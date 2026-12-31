@@ -1,0 +1,50 @@
+{
+  "id": "chatcmpl-b726f72dae62c52b",
+  "object": "chat.completion",
+  "created": 1798730414,
+  "model": "/work/weights/MiniCPM-o-5_5",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "The image contains a red circle on the left and a blue square on the right.",
+        "refusal": null,
+        "audio": {
+          "id": "audio-46e2df4bc42241f0",
+          "data": "<base64 in c_i2at_audio.wav>",
+          "expires_at": 1798816816,
+          "transcript": ""
+        },
+        "function_call": null,
+        "reasoning": null
+      },
+      "logprobs": null,
+      "finish_reason": "stop",
+      "stop_reason": null,
+      "token_ids": null,
+      "routed_experts": null,
+      "weight_versions": null,
+      "audio_metadata": {
+        "format": "wav",
+        "sample_rate_hz": 24000,
+        "frame_count": 96960,
+        "channels": 1
+      }
+    }
+  ],
+  "service_tier": null,
+  "system_fingerprint": null,
+  "usage": {
+    "prompt_tokens": 100,
+    "total_tokens": 118,
+    "completion_tokens": 18,
+    "completion_tokens_details": null
+  },
+  "prompt_logprobs": null,
+  "prompt_token_ids": null,
+  "prompt_text": null,
+  "kv_transfer_params": null,
+  "ec_transfer_params": null,
+  "metrics": null
+}

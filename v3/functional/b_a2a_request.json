@@ -1,0 +1,31 @@
+{
+  "model": "/work/weights/MiniCPM-o-5_5",
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "input_audio",
+          "input_audio": {
+            "data": "<base64 in b_a2a_audio.wav>",
+            "format": "wav"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Please answer the question in the audio briefly."
+        }
+      ]
+    }
+  ],
+  "modalities": [
+    "text",
+    "audio"
+  ],
+  "stream": false,
+  "max_tokens": 128,
+  "chat_template_kwargs": {
+    "enable_thinking": false,
+    "use_tts_template": true
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "model": "/work/weights/MiniCPM-o-5_5",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Say: The sun is shining brightly today."
+    }
+  ],
+  "modalities": [
+    "text",
+    "audio"
+  ],
+  "max_tokens": 128,
+  "chat_template_kwargs": {
+    "enable_thinking": false,
+    "use_tts_template": true
+  },
+  "stream": true
+}

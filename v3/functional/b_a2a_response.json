@@ -1,0 +1,50 @@
+{
+  "id": "chatcmpl-95973e2c1a0d123d",
+  "object": "chat.completion",
+  "created": 1798730365,
+  "model": "/work/weights/MiniCPM-o-5_5",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "嗯，如果说想去看美丽的风景啊，当然有啦，嗯，像之前电影当中的。",
+        "refusal": null,
+        "audio": {
+          "id": "audio-614a2888579d4174",
+          "data": "<base64 in b_a2a_audio.wav>",
+          "expires_at": 1798816814,
+          "transcript": ""
+        },
+        "function_call": null,
+        "reasoning": null
+      },
+      "logprobs": null,
+      "finish_reason": "stop",
+      "stop_reason": 248101,
+      "token_ids": null,
+      "routed_experts": null,
+      "weight_versions": null,
+      "audio_metadata": {
+        "format": "wav",
+        "sample_rate_hz": 24000,
+        "frame_count": 152640,
+        "channels": 1
+      }
+    }
+  ],
+  "service_tier": null,
+  "system_fingerprint": null,
+  "usage": {
+    "prompt_tokens": 85,
+    "total_tokens": 106,
+    "completion_tokens": 21,
+    "completion_tokens_details": null
+  },
+  "prompt_logprobs": null,
+  "prompt_token_ids": null,
+  "prompt_text": null,
+  "kv_transfer_params": null,
+  "ec_transfer_params": null,
+  "metrics": null
+}

@@ -1,0 +1,8 @@
+base_config: minicpmo_5_5_a2.yaml
+
+platforms:
+  npu:
+    stages:
+      - stage_id: 2
+        devices: '3'
+        num_replicas: 1

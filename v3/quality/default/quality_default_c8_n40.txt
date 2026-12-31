@@ -1,0 +1,201 @@
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+The kv-cache-dtype 'fp8' already exists and will be overwritten by handler <class 'vllm_ascend.core.kv_cache_dtype_handlers.Fp8AscendHandler'>.
+Namespace(subparser='bench', bench_type='serve', dispatch_function=<function OmniBenchmarkServingSubcommand.cmd at 0xe1d0511cf380>, omni=True, trust_remote_code=True, seed=0, num_prompts=40, dataset_name='seed-tts', no_stream=False, dataset_path='/work/data/seedtts-local', no_oversample=True, skip_chat_template=False, enable_multimodal_chat=False, disable_shuffle=True, custom_output_len=256, custom_ensure_client_side_data=False, spec_bench_output_len=256, spec_bench_category=None, sharegpt_output_len=None, timed_trace_chunk_hash_size=16, timed_trace_sec_multiplier=1, timed_trace_label_timestamp='timestamp', timed_trace_label_input_length='input_length', timed_trace_label_output_length='output_length', timed_trace_label_hash_ids='hash_ids', blazedit_min_distance=0.0, blazedit_max_distance=1.0, asr_max_audio_len_sec=inf, asr_min_audio_len_sec=0.0, random_input_len=1024, random_output_len=128, random_range_ratio='0.0', random_prefix_len=0, random_batch_size=1, no_reranker=False, random_mm_base_items_per_request=1, random_mm_num_mm_items_range_ratio=0.0, random_mm_limit_mm_per_prompt={'image': 255, 'video': 1}, random_mm_bucket_config={(256, 256, 1): 0.5, (720, 1280, 1): 0.5, (720, 1280, 16): 0.0}, random_mm_video_encode_fps=30.0, hf_subset=None, hf_split=None, hf_name=None, hf_output_len=None, bfcl_categories=None, prefix_repetition_prefix_len=256, prefix_repetition_suffix_len=256, prefix_repetition_num_prefixes=10, prefix_repetition_output_len=128, speed_bench_dataset_subset='qualitative', speed_bench_output_len=4096, speed_bench_category=None, label=None, backend='openai-chat-omni', base_url=None, host='127.0.0.1', port=18099, endpoint='/v1/chat/completions', header=None, max_concurrency=8, model='/work/weights/MiniCPM-o-5_5', input_len=None, output_len=None, tokenizer=None, tokenizer_mode='auto', use_beam_search=False, logprobs=None, request_rate=inf, burstiness=1.0, probe_request_rate=0.0, disable_tqdm=False, num_warmups=2, profile=False, save_result=True, save_detailed=False, append_result=False, metadata=None, result_dir='/work/results/v3/quality/default', result_filename='quality_default_c8_n40.json', ignore_eos=False, self_timed=None, percentile_metrics='ttft,tpot,itl,e2el,audio_ttfp,audio_rtf,audio_duration,audio_underrun', metric_percentiles='50,95,99', goodput=None, request_id_prefix='bench-18339701-', top_p=None, top_k=None, min_p=None, temperature=None, frequency_penalty=None, presence_penalty=None, repetition_penalty=None, served_model_name=None, lora_modules=None, lora_assignment='random', ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None, ready_check_timeout_sec=0, chat_template_kwargs=None, extra_body={'modalities': ['text', 'audio'], 'chat_template_kwargs': {'enable_thinking': False, 'use_tts_template': True}, 'return_stage_metrics': True}, skip_tokenizer_init=False, insecure=False, plot_timeline=False, timeline_itl_thresholds='25,50', plot_dataset_stats=False, daily_omni_qa_json=None, daily_omni_video_dir=None, daily_omni_inline_local_video=False, daily_omni_input_mode='all', daily_omni_pack_mode='qwen', daily_omni_save_eval_items=False, c3_language='all', c3_scope='automatic', c3_mini=False, c3_categories=None, c3_max_instances_per_subtask=None, c3_model_profile='auto', c3_enable_thinking='auto', c3_modalities='text', c3_audio_wire_format='audio_url', c3_system_prompt=None, c3_max_tokens=4096, c3_output_dir=None, c3_no_retain_audio=False, c3_allow_truncated=False, c3_no_strict_checksums=False, c3_asr_base_url=None, c3_asr_model='Qwen/Qwen3-ASR-1.7B', c3_asr_api_key='EMPTY', c3_evaluate=False, c3_judge_config=None, c3_judge_name='c3_judge', c3_judge_base_url='http://127.0.0.1:30000/v1', c3_judge_model=None, c3_judge_api_key='EMPTY', c3_judge_profile='auto', c3_judge_enable_thinking='auto', c3_judge_max_tokens=2048, c3_judge_timeout_s=180.0, c3_eval_workers=8, c3_manual_annotations=None, videomme_parquet=None, videomme_video_dir=None, videomme_subtitle_dir=None, videomme_pack_mode='minicpm-frames', videomme_max_frames=None, videomme_duration='all', videomme_use_subtitle=False, videomme_inline_local_video=False, videomme_save_eval_items=False, sovbench_jsonl=None, sovbench_video_dir=None, sovbench_reference_mode='sample_level_multi_turn', sovbench_use_audio=False, sovbench_fps=1.0, sovbench_max_frames=None, sovbench_save_eval_items=False, long_video_media_root=None, long_video_annotation_sha256=None, long_video_ids=None, long_video_fps=1.0, long_video_max_edge=336, long_video_timeout_s=180.0, long_video_output_dir=PosixPath('long-video-output'), omniinteract_subsets=['1q1a', '1q1a_math', '1qna'], omniinteract_scenario_tags=None, omniinteract_scenario_focus=False, omniinteract_video_list=None, omniinteract_timeout_s=900.0, omniinteract_media_timeout_s=600.0, omniinteract_max_video_duration_s=3600.0, omniinteract_ref_audio=None, omniinteract_turn_detection='none', omniinteract_instructions=None, omniinteract_require_response=False, omniinteract_output_dir=PosixPath('omniinteract-output'), omniinteract_evaluate=False, omniinteract_judge_base_url='http://127.0.0.1:8000', omniinteract_judge_model=None, omniinteract_judge_api_key='EMPTY', omniinteract_judge_timeout_s=60.0, omniinteract_judge_max_tokens=512, omniinteract_eval_workers=8, omniinteract_eval_output_dir=None, omniinteract_eval_skip_existing=False, duplex_eval_split='all', duplex_eval_family='all', duplex_eval_ids=None, duplex_eval_media_root=None, duplex_eval_ref_audio=None, duplex_eval_turn_detection='none', duplex_eval_instructions=None, duplex_eval_fps=1.0, duplex_eval_mix='question', duplex_eval_response_root=PosixPath('omni-duplex-eval-output'), duplex_eval_evaluate=False, duplex_eval_judge_base_url='http://127.0.0.1:8001/v1', duplex_eval_judge_model=None, duplex_eval_judge_api_key='EMPTY', duplex_eval_judge_timeout_s=600.0, duplex_eval_judge_video_mode='video_url', duplex_eval_judge_fps=2, duplex_eval_judge_frame_max_side=1920, duplex_eval_window_size=10.0, duplex_eval_eval_workers=1, fdb_version='1.5', fdb_subsets=None, fdb_sample_ids=None, fdb_max_per_subset=None, fdb_export_eval=False, fdb_ref_audio=None, fdb_turn_detection='none', fdb_instructions=None, duplex_metric_aggregation='session', duplex_sample_pool_size=None, seed_tts_reference_as_input=False, seed_tts_locale='en', seed_tts_turns_per_session=1, seed_tts_root=None, seed_tts_file_ref_audio=False, seed_tts_inline_ref_audio=False, seed_tts_system_prompt=None, seed_tts_wer_eval=True, seed_tts_wer_save_items=True, omni_isolate_prefix_cache=False, print_stage=True, omni_request_timeout_s=None, omni_fail_fast_on_timeout=True, bot_task='think', realtime_video_image=None, realtime_video_prompt=None, realtime_video_negative_prompt=None, realtime_video_num_chunks=16, realtime_video_camera_pattern='forward', realtime_video_width=None, realtime_video_height=None, realtime_video_fps=None, realtime_video_seed=None, realtime_video_flow_shift=None, realtime_video_warmup_num_chunks=None, realtime_video_warmup_chunks=6, realtime_video_chunk_slo_ms=None, realtime_video_target_fps=None, realtime_video_playback_buffer_chunks=1, realtime_video_first_chunk_timeout=900.0, realtime_video_chunk_timeout=300.0, realtime_video_ping_interval=20.0, realtime_video_save_video=None, realtime_video_print_chunks=False, realtime_video_evaluate=None, realtime_video_candidate=None, realtime_video_eval_output_dir=PosixPath('realtime-video-evaluation'), realtime_video_evaluator_root=None, realtime_video_evaluator_python=None, realtime_video_evaluator_requirements=None, mixed_omni_config=None, logging_config=LoggingConfig(log_level='INFO', formatter='text', configure_logging=True, pylogging_config_file=None))
+[0;36m(MainProcess pid=104604)[0;0m [32mINFO[0m [90m12-31 16:14:41[0m [90m[seed_tts_dataset.py:278][0m Loaded Seed-TTS: root=/work/data/seedtts-local locale=en rows=160 inline_ref_audio=True
+[0;36m(MainProcess pid=104604)[0;0m [32mINFO[0m [90m12-31 16:14:42[0m [90m[seed_tts_dataset.py:357][0m Seed-TTS: built 40 sessions (asked 40, turns_per_session=1)
+[0;36m(MainProcess pid=104604)[0;0m [32mINFO[0m [90m12-31 16:14:42[0m [90m[datasets.py:310][0m Skipping oversampling. Total samples: 40.
+WARNING: vllm bench serve no longer sets temperature==0 (greedy) in requests by default. The default will be determined on the server side and can be model/API specific. For the old behavior, include --temperature=0.
+Per-request timeout: 900s
+Starting initial single prompt test run...
+Skipping endpoint ready check.
+Warming up with 2 requests...
+
+  0%|          | 0/2 [00:00<?, ?it/s]
+ 50%|█████     | 1/2 [00:06<00:06,  6.63s/it]
+100%|██████████| 2/2 [00:07<00:00,  3.02s/it]
+100%|██████████| 2/2 [00:07<00:00,  3.56s/it]
+Warmup run completed.
+Starting main benchmark run...
+Traffic request rate: inf
+Burstiness factor: 1.0 (Poisson process)
+Maximum request concurrency: 8
+
+  0%|          | 0/40 [00:00<?, ?it/s]
+  2%|▎         | 1/40 [00:07<04:40,  7.18s/it]
+  5%|▌         | 2/40 [00:07<02:08,  3.39s/it]
+  8%|▊         | 3/40 [00:09<01:27,  2.37s/it]
+ 15%|█▌        | 6/40 [00:09<00:31,  1.06it/s]
+ 18%|█▊        | 7/40 [00:10<00:32,  1.01it/s]
+ 22%|██▎       | 9/40 [00:14<00:42,  1.38s/it]
+ 25%|██▌       | 10/40 [00:18<00:59,  1.98s/it]
+ 28%|██▊       | 11/40 [00:20<00:54,  1.88s/it]
+ 42%|████▎     | 17/40 [00:21<00:16,  1.36it/s]
+ 45%|████▌     | 18/40 [00:26<00:28,  1.32s/it]
+ 48%|████▊     | 19/40 [00:30<00:36,  1.72s/it]
+ 60%|██████    | 24/40 [00:31<00:14,  1.10it/s]
+ 65%|██████▌   | 26/40 [00:33<00:13,  1.01it/s]
+ 68%|██████▊   | 27/40 [00:40<00:23,  1.82s/it]
+ 80%|████████  | 32/40 [00:42<00:08,  1.08s/it]
+ 85%|████████▌ | 34/40 [00:42<00:05,  1.12it/s]
+ 88%|████████▊ | 35/40 [00:49<00:08,  1.71s/it]
+ 90%|█████████ | 36/40 [00:52<00:07,  1.86s/it]
+100%|██████████| 40/40 [00:53<00:00,  1.08s/it]
+100%|██████████| 40/40 [00:53<00:00,  1.33s/it]
+tip: install termplotlib and gnuplot to plot the metrics
+============ Serving Benchmark Result ============
+Successful requests:                     40        
+Failed requests:                         0         
+Maximum request concurrency:             8         
+Benchmark duration (s):                  53.28     
+Request throughput (req/s):              0.75      
+Peak concurrent requests:                14.00     
+----------------End-to-end Latency----------------
+Mean E2EL (ms):                          9908.40   
+Median E2EL (ms):                        9810.88   
+P50 E2EL (ms):                           9810.88   
+P95 E2EL (ms):                           11644.02  
+P99 E2EL (ms):                           12137.77  
+================== Text Result ===================
+Total input tokens:                      5539      
+Total generated tokens:                  539       
+Output token throughput (tok/s):         10.12     
+Peak output token throughput (tok/s):    48.00     
+Peak concurrent requests:                14.00     
+Total Token throughput (tok/s):          114.08    
+---------------Time to First Token----------------
+Mean TTFT (ms):                          571.67    
+Median TTFT (ms):                        623.03    
+P50 TTFT (ms):                           623.03    
+P95 TTFT (ms):                           759.58    
+P99 TTFT (ms):                           768.93    
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          182.55    
+Median TPOT (ms):                        182.76    
+P50 TPOT (ms):                           182.76    
+P95 TPOT (ms):                           195.36    
+P99 TPOT (ms):                           205.06    
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           182.40    
+Median ITL (ms):                         175.90    
+P50 ITL (ms):                            175.90    
+P95 ITL (ms):                            266.69    
+P99 ITL (ms):                            378.83    
+================== Audio Result ==================
+Total audio duration generated(s):       147.84    
+Total audio frames generated:            3548160   
+Audio throughput(audio duration/s):      2.77      
+Streaming continuity OK rate:            100.00%   
+---------------Time to First Packet---------------
+Mean AUDIO_TTFP (ms):                    7074.57   
+Median AUDIO_TTFP (ms):                  7031.80   
+P50 AUDIO_TTFP (ms):                     7031.80   
+P95 AUDIO_TTFP (ms):                     8742.62   
+P99 AUDIO_TTFP (ms):                     9272.72   
+-----------------Real Time Factor-----------------
+Mean AUDIO_RTF:                          2.72      
+Median AUDIO_RTF:                        2.74      
+P50 AUDIO_RTF:                           2.74      
+P95 AUDIO_RTF:                           3.39      
+P99 AUDIO_RTF:                           3.90      
+------------------Audio Duration------------------
+Mean AUDIO_DURATION (s):                 3.70      
+Median AUDIO_DURATION (s):               3.70      
+P50 AUDIO_DURATION (s):                  3.70      
+P95 AUDIO_DURATION (s):                  4.64      
+P99 AUDIO_DURATION (s):                  4.81      
+-------------Streaming Audio Underrun-------------
+Mean AUDIO_UNDERRUN (s):                 0.00      
+Median AUDIO_UNDERRUN (s):               0.00      
+P50 AUDIO_UNDERRUN (s):                  0.00      
+P95 AUDIO_UNDERRUN (s):                  0.00      
+P99 AUDIO_UNDERRUN (s):                  0.00      
+
+============= Stage Benchmark Result =============
+================= Stage 0 (llm) ==================
+-------------------Stage Timing-------------------
+Mean stage_gen_time (ms):                2715.46   
+Median stage_gen_time (ms):              2765.21   
+P50 stage_gen_time (ms):                 2765.21   
+P95 stage_gen_time (ms):                 3039.49   
+P99 stage_gen_time (ms):                 3057.75   
+================== Text Result ===================
+Stage generated tokens:                  539       
+-----------Serving Time to First Token------------
+Mean Serving TTFT (ms):                  522.34    
+Median Serving TTFT (ms):                590.38    
+P50 Serving TTFT (ms):                   590.38    
+P95 Serving TTFT (ms):                   699.14    
+P99 Serving TTFT (ms):                   701.15    
+---------------Time to First Token----------------
+Mean TTFT (ms):                          521.31    
+Median TTFT (ms):                        589.43    
+P50 TTFT (ms):                           589.43    
+P95 TTFT (ms):                           697.99    
+P99 TTFT (ms):                           700.01    
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          182.46    
+Median TPOT (ms):                        182.68    
+P50 TPOT (ms):                           182.68    
+P95 TPOT (ms):                           194.66    
+P99 TPOT (ms):                           204.63    
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           182.31    
+Median ITL (ms):                         176.05    
+P50 ITL (ms):                            176.05    
+P95 ITL (ms):                            265.86    
+P99 ITL (ms):                            378.21    
+================= Stage 1 (tts) ==================
+-------------------Stage Timing-------------------
+Mean stage_gen_time (ms):                4525.71   
+Median stage_gen_time (ms):              4462.93   
+P50 stage_gen_time (ms):                 4462.93   
+P95 stage_gen_time (ms):                 5572.07   
+P99 stage_gen_time (ms):                 5815.57   
+============= Internal Stream Result =============
+=============== Stage 2 (code2wav) ===============
+-------------------Stage Timing-------------------
+Mean stage_gen_time (ms):                9756.97   
+Median stage_gen_time (ms):              9679.89   
+P50 stage_gen_time (ms):                 9679.89   
+P95 stage_gen_time (ms):                 11486.60  
+P99 stage_gen_time (ms):                 12044.78  
+================== Audio Result ==================
+Stage audio duration generated(s):       147.84    
+Stage audio frames generated:            3548160   
+-----------Serving Time to First Packet-----------
+Mean Serving AUDIO_TTFP (ms):            7019.89   
+Median Serving AUDIO_TTFP (ms):          6989.68   
+P50 Serving AUDIO_TTFP (ms):             6989.68   
+P95 Serving AUDIO_TTFP (ms):             8696.41   
+P99 Serving AUDIO_TTFP (ms):             9214.29   
+------------------Audio Duration------------------
+Mean AUDIO_DURATION:                     3.70      
+Median AUDIO_DURATION:                   3.70      
+P50 AUDIO_DURATION:                      3.70      
+P95 AUDIO_DURATION:                      4.64      
+P99 AUDIO_DURATION:                      4.81      
+==================================================
+[0;36m(MainProcess pid=104604)[0;0m [33mWARNING[0m [90m12-31 16:15:43[0m [90m[seed_tts_eval.py:603][0m Loading Seed-TTS eval Whisper HF model '/work/weights/whisper-large-v3' on cpu (one-time, seed-tts-eval protocol)...
+
+Loading weights:   0%|          | 0/1259 [00:00<?, ?it/s]
+Loading weights:  15%|█▌        | 192/1259 [00:00<00:00, 1911.43it/s]
+Loading weights:  31%|███       | 384/1259 [00:00<00:00, 1866.68it/s]
+Loading weights:  45%|████▌     | 571/1259 [00:00<00:00, 1815.56it/s]
+Loading weights:  60%|█████▉    | 753/1259 [00:00<00:00, 1619.43it/s]
+Loading weights:  73%|███████▎  | 918/1259 [00:00<00:00, 1515.10it/s]
+Loading weights:  85%|████████▌ | 1072/1259 [00:00<00:00, 1446.13it/s]
+Loading weights:  97%|█████████▋| 1218/1259 [00:00<00:00, 1355.10it/s]
+Loading weights: 100%|██████████| 1259/1259 [00:00<00:00, 1503.94it/s]
+[transformers] Using custom `forced_decoder_ids` from the (generation) config. This is deprecated in favor of the `task` and `language` flags/config options.
+[transformers] Passing `generation_config` together with generation-related arguments=({'suppress_tokens', 'begin_suppress_tokens'}) is deprecated and will be removed in future versions. Please pass either a `generation_config` object OR all generation parameters explicitly, but not both.
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer WhisperTokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+===== Seed-TTS eval (seed-tts-eval protocol) =====
+Evaluated (WER, lower is better):        40        
+Mean WER:                                0.0069    
+Median WER:                              0.0000    
+Request failed:                          0         
+No PCM captured:                         0         
+ASR / WER failed:                        0         
+Saved eval WAVs:                         40        
+Saved eval WAV dir:                      /work/results/v3/quality/default/audio
+==================================================

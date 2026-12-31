@@ -1,0 +1,299 @@
+{
+  "chunks": [
+    {
+      "i": 0,
+      "t_s": 0.3154,
+      "audio_bytes": 0
+    },
+    {
+      "i": 1,
+      "t_s": 0.3156,
+      "audio_bytes": 0
+    },
+    {
+      "i": 2,
+      "t_s": 0.3313,
+      "audio_bytes": 0
+    },
+    {
+      "i": 3,
+      "t_s": 0.3478,
+      "audio_bytes": 0
+    },
+    {
+      "i": 4,
+      "t_s": 0.3641,
+      "audio_bytes": 0
+    },
+    {
+      "i": 5,
+      "t_s": 0.3805,
+      "audio_bytes": 0
+    },
+    {
+      "i": 6,
+      "t_s": 0.3971,
+      "audio_bytes": 0
+    },
+    {
+      "i": 7,
+      "t_s": 0.4136,
+      "audio_bytes": 0
+    },
+    {
+      "i": 8,
+      "t_s": 0.4311,
+      "audio_bytes": 0
+    },
+    {
+      "i": 9,
+      "t_s": 1.0665,
+      "audio_bytes": 88364
+    },
+    {
+      "i": 10,
+      "t_s": 1.1976,
+      "audio_bytes": 13440
+    }
+  ],
+  "terminal": {
+    "event": "[DONE]",
+    "t_s": 1.1983
+  },
+  "events": [
+    {
+      "t_s": 0.3154,
+      "modality": "text",
+      "audio_bytes": 0,
+      "data": {
+        "id": "chatcmpl-90d7f6786b8227d7",
+        "object": "chat.completion.chunk",
+        "created": 1798730452,
+        "model": "/work/weights/MiniCPM-o-5_5",
+        "choices": [
+          {
+            "index": 0,
+            "delta": {
+              "role": "assistant",
+              "content": ""
+            },
+            "logprobs": null,
+            "finish_reason": null
+          }
+        ],
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "modality": "text"
+      }
+    },
+    {
+      "t_s": 0.3156,
+      "modality": "text",
+      "audio_bytes": 0,
+      "data": {
+        "id": "chatcmpl-90d7f6786b8227d7",
+        "object": "chat.completion.chunk",
+        "created": 1798730452,
+        "model": "/work/weights/MiniCPM-o-5_5",
+        "choices": [
+          {
+            "index": 0,
+            "delta": {
+              "content": "The"
+            },
+            "logprobs": null,
+            "finish_reason": null,
+            "token_ids": null
+          }
+        ],
+        "metrics": {},
+        "modality": "text"
+      }
+    },
+    {
+      "t_s": 0.3313,
+      "modality": "text",
+      "audio_bytes": 0,
+      "data": {
+        "id": "chatcmpl-90d7f6786b8227d7",
+        "object": "chat.completion.chunk",
+        "created": 1798730452,
+        "model": "/work/weights/MiniCPM-o-5_5",
+        "choices": [
+          {
+            "index": 0,
+            "delta": {
+              "content": " sun"
+            },
+            "logprobs": null,
+            "finish_reason": null,
+            "token_ids": null
+          }
+        ],
+        "metrics": {},
+        "modality": "text"
+      }
+    },
+    {
+      "t_s": 0.3478,
+      "modality": "text",
+      "audio_bytes": 0,
+      "data": {
+        "id": "chatcmpl-90d7f6786b8227d7",
+        "object": "chat.completion.chunk",
+        "created": 1798730452,
+        "model": "/work/weights/MiniCPM-o-5_5",
+        "choices": [
+          {
+            "index": 0,
+            "delta": {
+              "content": " is"
+            },
+            "logprobs": null,
+            "finish_reason": null,
+            "token_ids": null
+          }
+        ],
+        "metrics": {},
+        "modality": "text"
+      }
+    },
+    {
+      "t_s": 0.3641,
+      "modality": "text",
+      "audio_bytes": 0,
+      "data": {
+        "id": "chatcmpl-90d7f6786b8227d7",
+        "object": "chat.completion.chunk",
+        "created": 1798730452,
+        "model": "/work/weights/MiniCPM-o-5_5",
+        "choices": [
+          {
+            "index": 0,
+            "delta": {
+              "content": " shining"
+            },
+            "logprobs": null,
+            "finish_reason": null,
+            "token_ids": null
+          }
+        ],
+        "metrics": {},
+        "modality": "text"
+      }
+    },
+    {
+      "t_s": 0.3805,
+      "modality": "text",
+      "audio_bytes": 0,
+      "data": {
+        "id": "chatcmpl-90d7f6786b8227d7",
+        "object": "chat.completion.chunk",
+        "created": 1798730452,
+        "model": "/work/weights/MiniCPM-o-5_5",
+        "choices": [
+          {
+            "index": 0,
+            "delta": {
+              "content": " brightly"
+            },
+            "logprobs": null,
+            "finish_reason": null,
+            "token_ids": null
+          }
+        ],
+        "metrics": {},
+        "modality": "text"
+      }
+    },
+    {
+      "t_s": 0.3971,
+      "modality": "text",
+      "audio_bytes": 0,
+      "data": {
+        "id": "chatcmpl-90d7f6786b8227d7",
+        "object": "chat.completion.chunk",
+        "created": 1798730452,
+        "model": "/work/weights/MiniCPM-o-5_5",
+        "choices": [
+          {
+            "index": 0,
+            "delta": {
+              "content": " today"
+            },
+            "logprobs": null,
+            "finish_reason": null,
+            "token_ids": null
+          }
+        ],
+        "metrics": {},
+        "modality": "text"
+      }
+    },
+    {
+      "t_s": 0.4136,
+      "modality": "text",
+      "audio_bytes": 0,
+      "data": {
+        "id": "chatcmpl-90d7f6786b8227d7",
+        "object": "chat.completion.chunk",
+        "created": 1798730452,
+        "model": "/work/weights/MiniCPM-o-5_5",
+        "choices": [
+          {
+            "index": 0,
+            "delta": {
+              "content": "."
+            },
+            "logprobs": null,
+            "finish_reason": null,
+            "token_ids": null
+          }
+        ],
+        "metrics": {},
+        "modality": "text"
+      }
+    },
+    {
+      "t_s": 0.4311,
+      "modality": "text",
+      "audio_bytes": 0,
+      "data": {
+        "id": "chatcmpl-90d7f6786b8227d7",
+        "object": "chat.completion.chunk",
+        "created": 1798730452,
+        "model": "/work/weights/MiniCPM-o-5_5",
+        "choices": [
+          {
+            "index": 0,
+            "delta": {
+              "content": ""
+            },
+            "logprobs": null,
+            "finish_reason": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "metrics": null,
+        "modality": "text"
+      }
+    },
+    {
+      "t_s": 1.0665,
+      "modality": "audio",
+      "audio_bytes": 88364,
+      "data": "<audio chunk in a_t2a_stream_audio.wav>"
+    },
+    {
+      "t_s": 1.1976,
+      "modality": "audio",
+      "audio_bytes": 13440,
+      "data": "<audio chunk in a_t2a_stream_audio.wav>"
+    },
+    {
+      "t_s": 1.1983,
+      "data": "[DONE]"
+    }
+  ]
+}
