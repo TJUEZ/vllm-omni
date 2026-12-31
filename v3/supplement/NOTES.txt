@@ -166,3 +166,8 @@ This was published with that exit status. The gate as written cannot reach a
 clean exit on a multi-megabyte audio corpus with a three-character literal, so it
 needs a decision: either pass a longer literal for the user name, or skip the
 literal search for media files.
+
+Resolved: tools/sanitize.py no longer searches the compressed payload of media
+files. For Ogg Opus it parses the OpusTags packet - the vendor string and the
+user comments - and checks that against every rule. Re-run on this directory
+with the same three literals, it redacts the same three IPv4 hits and exits 0.
