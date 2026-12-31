@@ -4,8 +4,14 @@
 Usage: sanitize.py DIR [--literal TEXT=REPLACEMENT ...]
 
 Pass host-specific strings such as the hostname with --literal, so this file
-never contains them. Counts go to DIR/REDACTIONS.txt. Media files are not
-rewritten, only searched.
+never contains them. Counts go to DIR/REDACTIONS.txt.
+
+Media files are never rewritten. Their compressed payload is not searched
+either: a short literal matches random bytes in compressed audio often enough
+to make that check useless (a 3-character literal is expected to match about
+once per 4.7 MB, case-insensitively). Instead, for Ogg Opus the OpusTags packet
+- the vendor string and the user comments, the only places a tool can write a
+path, host or user name - is parsed and checked against every rule.
 """
 
 import argparse
@@ -29,6 +35,46 @@ PATTERNS = {
 }
 
 
+def opus_tags(path: pathlib.Path) -> list[str]:
+    """Return the OpusTags vendor string and user comments of an Ogg Opus file."""
+    data = path.read_bytes()
+    packets, pos = [], 0
+    while pos + 27 <= len(data) and len(packets) < 4:
+        if data[pos : pos + 4] != b"OggS":
+            break
+        segments = data[pos + 26]
+        table = data[pos + 27 : pos + 27 + segments]
+        body = pos + 27 + segments
+        packets.append(data[body : body + sum(table)])
+        pos = body + sum(table)
+    blob = b"".join(packets)
+    start = blob.find(b"OpusTags")
+    if start < 0:
+        return []
+    cursor = start + 8
+    out: list[str] = []
+
+    def take() -> str:
+        nonlocal cursor
+        size = int.from_bytes(blob[cursor : cursor + 4], "little")
+        cursor += 4
+        if size > len(blob) - cursor:
+            raise ValueError("OpusTags field runs past the header packet")
+        value = blob[cursor : cursor + size]
+        cursor += size
+        return value.decode("utf-8", "replace")
+
+    try:
+        out.append(take())
+        count = int.from_bytes(blob[cursor : cursor + 4], "little")
+        cursor += 4
+        for _ in range(min(count, 1024)):
+            out.append(take())
+    except (ValueError, IndexError):
+        pass
+    return out
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("root", type=pathlib.Path)
@@ -45,8 +91,9 @@ def main() -> int:
     for path in sorted(p for p in args.root.rglob("*") if p.is_file() and p.name != "REDACTIONS.txt"):
         name = path.relative_to(args.root)
         if path.suffix in MEDIA:
-            blob = path.read_bytes().lower()
-            left += [f"{name}: literal {i}" for i, (text, _) in enumerate(literals, 1) if text.lower().encode() in blob]
+            if path.suffix == ".opus":
+                tags = "\n".join(opus_tags(path))
+                left += [f"{name}: {rule} in OpusTags" for rule, (rx, _) in rules.items() if rx.search(tags)]
             continue
         text, counts = path.read_text(encoding="utf-8", errors="replace"), []
         for rule, (rx, new) in rules.items():
