@@ -2,73 +2,73 @@
   "chunks": [
     {
       "i": 0,
-      "t_s": 0.3154,
+      "t_s": 0.211,
       "audio_bytes": 0
     },
     {
       "i": 1,
-      "t_s": 0.3156,
+      "t_s": 0.2113,
       "audio_bytes": 0
     },
     {
       "i": 2,
-      "t_s": 0.3313,
+      "t_s": 0.2275,
       "audio_bytes": 0
     },
     {
       "i": 3,
-      "t_s": 0.3478,
+      "t_s": 0.2443,
       "audio_bytes": 0
     },
     {
       "i": 4,
-      "t_s": 0.3641,
+      "t_s": 0.2615,
       "audio_bytes": 0
     },
     {
       "i": 5,
-      "t_s": 0.3805,
+      "t_s": 0.2783,
       "audio_bytes": 0
     },
     {
       "i": 6,
-      "t_s": 0.3971,
+      "t_s": 0.2952,
       "audio_bytes": 0
     },
     {
       "i": 7,
-      "t_s": 0.4136,
+      "t_s": 0.3126,
       "audio_bytes": 0
     },
     {
       "i": 8,
-      "t_s": 0.4311,
+      "t_s": 0.3305,
       "audio_bytes": 0
     },
     {
       "i": 9,
-      "t_s": 1.0665,
+      "t_s": 0.9857,
       "audio_bytes": 88364
     },
     {
       "i": 10,
-      "t_s": 1.1976,
+      "t_s": 1.1235,
       "audio_bytes": 13440
     }
   ],
   "terminal": {
     "event": "[DONE]",
-    "t_s": 1.1983
+    "t_s": 1.1241
   },
   "events": [
     {
-      "t_s": 0.3154,
+      "t_s": 0.211,
       "modality": "text",
       "audio_bytes": 0,
       "data": {
-        "id": "chatcmpl-90d7f6786b8227d7",
+        "id": "chatcmpl-a93772224563d471",
         "object": "chat.completion.chunk",
-        "created": 1798730452,
+        "created": 1798738919,
         "model": "/work/weights/MiniCPM-o-5_5",
         "choices": [
           {
@@ -87,13 +87,13 @@
       }
     },
     {
-      "t_s": 0.3156,
+      "t_s": 0.2113,
       "modality": "text",
       "audio_bytes": 0,
       "data": {
-        "id": "chatcmpl-90d7f6786b8227d7",
+        "id": "chatcmpl-a93772224563d471",
         "object": "chat.completion.chunk",
-        "created": 1798730452,
+        "created": 1798738919,
         "model": "/work/weights/MiniCPM-o-5_5",
         "choices": [
           {
@@ -111,13 +111,13 @@
       }
     },
     {
-      "t_s": 0.3313,
+      "t_s": 0.2275,
       "modality": "text",
       "audio_bytes": 0,
       "data": {
-        "id": "chatcmpl-90d7f6786b8227d7",
+        "id": "chatcmpl-a93772224563d471",
         "object": "chat.completion.chunk",
-        "created": 1798730452,
+        "created": 1798738919,
         "model": "/work/weights/MiniCPM-o-5_5",
         "choices": [
           {
@@ -135,13 +135,13 @@
       }
     },
     {
-      "t_s": 0.3478,
+      "t_s": 0.2443,
       "modality": "text",
       "audio_bytes": 0,
       "data": {
-        "id": "chatcmpl-90d7f6786b8227d7",
+        "id": "chatcmpl-a93772224563d471",
         "object": "chat.completion.chunk",
-        "created": 1798730452,
+        "created": 1798738919,
         "model": "/work/weights/MiniCPM-o-5_5",
         "choices": [
           {
@@ -159,13 +159,13 @@
       }
     },
     {
-      "t_s": 0.3641,
+      "t_s": 0.2615,
       "modality": "text",
       "audio_bytes": 0,
       "data": {
-        "id": "chatcmpl-90d7f6786b8227d7",
+        "id": "chatcmpl-a93772224563d471",
         "object": "chat.completion.chunk",
-        "created": 1798730452,
+        "created": 1798738919,
         "model": "/work/weights/MiniCPM-o-5_5",
         "choices": [
           {
@@ -183,13 +183,13 @@
       }
     },
     {
-      "t_s": 0.3805,
+      "t_s": 0.2783,
       "modality": "text",
       "audio_bytes": 0,
       "data": {
-        "id": "chatcmpl-90d7f6786b8227d7",
+        "id": "chatcmpl-a93772224563d471",
         "object": "chat.completion.chunk",
-        "created": 1798730452,
+        "created": 1798738919,
         "model": "/work/weights/MiniCPM-o-5_5",
         "choices": [
           {
@@ -207,13 +207,13 @@
       }
     },
     {
-      "t_s": 0.3971,
+      "t_s": 0.2952,
       "modality": "text",
       "audio_bytes": 0,
       "data": {
-        "id": "chatcmpl-90d7f6786b8227d7",
+        "id": "chatcmpl-a93772224563d471",
         "object": "chat.completion.chunk",
-        "created": 1798730452,
+        "created": 1798738919,
         "model": "/work/weights/MiniCPM-o-5_5",
         "choices": [
           {
@@ -231,13 +231,13 @@
       }
     },
     {
-      "t_s": 0.4136,
+      "t_s": 0.3126,
       "modality": "text",
       "audio_bytes": 0,
       "data": {
-        "id": "chatcmpl-90d7f6786b8227d7",
+        "id": "chatcmpl-a93772224563d471",
         "object": "chat.completion.chunk",
-        "created": 1798730452,
+        "created": 1798738919,
         "model": "/work/weights/MiniCPM-o-5_5",
         "choices": [
           {
@@ -255,13 +255,13 @@
       }
     },
     {
-      "t_s": 0.4311,
+      "t_s": 0.3305,
       "modality": "text",
       "audio_bytes": 0,
       "data": {
-        "id": "chatcmpl-90d7f6786b8227d7",
+        "id": "chatcmpl-a93772224563d471",
         "object": "chat.completion.chunk",
-        "created": 1798730452,
+        "created": 1798738919,
         "model": "/work/weights/MiniCPM-o-5_5",
         "choices": [
           {
@@ -280,19 +280,19 @@
       }
     },
     {
-      "t_s": 1.0665,
+      "t_s": 0.9857,
       "modality": "audio",
       "audio_bytes": 88364,
       "data": "<audio chunk in a_t2a_stream_audio.wav>"
     },
     {
-      "t_s": 1.1976,
+      "t_s": 1.1235,
       "modality": "audio",
       "audio_bytes": 13440,
       "data": "<audio chunk in a_t2a_stream_audio.wav>"
     },
     {
-      "t_s": 1.1983,
+      "t_s": 1.1241,
       "data": "[DONE]"
     }
   ]

@@ -1,0 +1,13 @@
+functional/a (streaming text to speech) was captured on a second server start of
+the same configuration C, because the first capture concatenated the two base64
+audio chunks before decoding and therefore saved only the first chunk. The
+published a_t2a_stream_audio.opus now holds both chunks (101804 bytes of 24 kHz
+16-bit mono PCM, 2.12 s).
+
+That second server was fresh, and the first audio packet of a cold server is
+slow: 4.70 s on request 1, 4.09 s on request 2, then 1.00 / 1.00 / 0.99 s.
+The published capture is the last of those. The benchmark numbers in bench/ are
+unaffected: every benchmark run sends two warm-up requests first.
+
+functional/b and functional/c were captured on the first server, after the
+benchmark sweep, so they are warm.
