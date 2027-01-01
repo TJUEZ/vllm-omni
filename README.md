@@ -43,7 +43,11 @@ install, server, benchmark and test commands.
 - `functional/`: single requests with their request, response and audio. See
   `functional/NOTES.txt`, and the note on item d below.
 - `hbm/`: HBM samples every 2 s. Each line is a Unix time followed by the MiB
-  used on cards 0, 1, 2 and 3.
+  used on cards 0, 1, 2 and 3. The sampler kept running after each layout's
+  server had stopped, so all three files end at the same time; to get one
+  layout's peak, window its file to that server's lifetime, which the matching
+  file in `logs/` dates. In `a2.txt` many lines end in a stray `/` left by the
+  sampler's text split; the number before it is the value.
 - `logs/`: server logs and the CI test logs.
 - `issue/`: logs for the three issue items.
 - `prompts/`: `meta.lst` (160 English sentences) and

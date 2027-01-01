@@ -90,9 +90,11 @@ earlier pass produced an English sentence.
 
 5. Word errors are dominated by ASR text normalisation
 ------------------------------------------------------
-Of the 13 prompts with a nonzero WER across the two 160-prompt runs, 6 are the
+Of the 13 prompts with a nonzero WER across the two 160-prompt runs, 7 are the
 same artifact: the reference says "seven o'clock" and Whisper writes "7 o'clock",
-which the protocol counts as two substitutions. The audio is correct. This inflates
+which the protocol counts as one substitution. It accounts for 11 of the 22 word
+errors in the two runs, 6 of 13 on the A2 file and 5 of 9 on the default file.
+The audio is correct. This inflates
 every absolute WER here by roughly the same amount in every configuration, so the
 comparison between configurations is still fair, but the absolute values are not a
 clean measure of synthesis quality on this prompt set.
