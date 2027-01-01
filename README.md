@@ -53,9 +53,9 @@ install, server, benchmark and test commands.
   used on cards 0, 1, 2 and 3. The sampler kept running after each layout's
   server had stopped, so all three files end at the same time; to get one
   layout's peak, window its file to that server's lifetime, which the matching
-  file in `logs/` dates. All three files carry numbers with a stray `/`
+  file in `logs/` dates. Most of these files carry numbers with a stray `/`
   appended, left by the sampler's text split; the number before it is the
-  value.
+  value. `idle_baseline.txt` uses the `<used> / 65536` form instead.
 - `logs/`: server logs and the CI test logs.
 - `issue/`: logs for the three issue items.
 - `prompts/`: `meta.lst` (160 English sentences) and
