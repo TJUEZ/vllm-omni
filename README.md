@@ -11,11 +11,11 @@ A2 problems the change does not fix.
 - Base: vLLM-Omni `04e65ff07d60d47724294460e8a8561fd7cfe96f`.
 - Tested commit: `9b75bfb1f8cc0633dd5c724d58427f615f7e6ff2`, tree
   `c7cdd449d6098ce13e6c460b9b759011527bf140`. The pull request head differs
-  from this tree in three files that none of these runs exercise: the recipe
-  text, refreshed from these runs; one key in
-  `.buildkite/common/ci_source_file_dependencies.yml`; and one line of
-  `tests/buildkite/test_upload_pipeline.py`. Only the last was re-run after
-  the change, and not on this host.
+  from this tree in four files that none of these runs exercise: the recipe
+  and one line of `docs/serving/realtime_duplex_api.md`, both refreshed from
+  these runs; one key in `.buildkite/common/ci_source_file_dependencies.yml`;
+  and one line of `tests/buildkite/test_upload_pipeline.py`. Only the last was
+  re-run after the change, and not on this host.
 - `patch/`: the tested commit as a diff and as a git bundle on the base, with
   `SHA256SUMS`.
 - Hardware: physical cards 0-3 of one Atlas 800T A2 host, 4 of its 8 910B3
